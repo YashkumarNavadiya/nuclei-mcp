@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.YashkumarNavadiya/nuclei-mcp",
   "title": "nuclei-mcp",
-  "description": "Token-efficient, zero-dependency MCP server for ProjectDiscovery Nuclei template scanning and triage.",
+  "description": "Zero-dependency MCP server for ProjectDiscovery Nuclei scanning and triage.",
   "repository": {
     "url": "https://github.com/YashkumarNavadiya/nuclei-mcp",
     "source": "github"
