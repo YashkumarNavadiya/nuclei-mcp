@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nuclei-mcp"
+version = "0.1.0"
+description = "Token-efficient, zero-dependency MCP server for ProjectDiscovery Nuclei template scanning and triage."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Yashkumar Navadiya"}]
+keywords = ["nuclei", "mcp", "security", "bug-bounty", "vulnerability-scanner"]
+dependencies = []
+
+[project.scripts]
+nuclei-mcp = "nuclei_mcp.server:main"
+
+[project.urls]
+Homepage = "https://mcprush.com/yashkumarnavadiya/nuclei-mcp"
+Repository = "https://github.com/YashkumarNavadiya/nuclei-mcp"
+Issues = "https://github.com/YashkumarNavadiya/nuclei-mcp/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]

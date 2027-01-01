@@ -1,0 +1,35 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.YashkumarNavadiya/nuclei-mcp",
+  "title": "nuclei-mcp",
+  "description": "Token-efficient, zero-dependency MCP server for ProjectDiscovery Nuclei template scanning and triage.",
+  "repository": {
+    "url": "https://github.com/YashkumarNavadiya/nuclei-mcp",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "nuclei-mcp",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "NUCLEI_MCP_ALLOWED_ROOTS",
+          "description": "Optional path-separated allowed root directories",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "NUCLEI_MCP_BIN",
+          "description": "Optional path override for nuclei binary",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
+    }
+  ]
+}
