@@ -119,6 +119,72 @@ TOOLS: list[dict[str, Any]] = [
                 "steps"
             ]
         }
+    },
+    {
+        "name": "nuclei_workflows",
+        "description": "Run a Nuclei workflow file (-w) against a target URL (supports dry_run)",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "target": {
+                    "type": "string"
+                },
+                "workflow": {
+                    "type": "string"
+                },
+                "rate_limit": {
+                    "type": "integer",
+                    "default": 150
+                },
+                "dry_run": {
+                    "type": "boolean",
+                    "default": False
+                }
+            },
+            "required": [
+                "target",
+                "workflow"
+            ]
+        }
+    },
+    {
+        "name": "nuclei_fuzz",
+        "description": "Run Nuclei DAST fuzzing (-dast) with custom headers/rate-limit (supports dry_run)",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "target": {
+                    "type": "string"
+                },
+                "rate_limit": {
+                    "type": "integer",
+                    "default": 100
+                },
+                "exclude_tags": {
+                    "type": "string"
+                },
+                "dry_run": {
+                    "type": "boolean",
+                    "default": False
+                }
+            },
+            "required": [
+                "target"
+            ]
+        }
+    },
+    {
+        "name": "nuclei_stats",
+        "description": "Check Nuclei version and installed template stats (supports dry_run)",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "dry_run": {
+                    "type": "boolean",
+                    "default": False
+                }
+            }
+        }
     }
 ]
 
@@ -193,7 +259,7 @@ def handle_rpc_request(req: dict[str, Any]) -> dict[str, Any] | None:
     if method == "ping":
         return {"jsonrpc": "2.0", "id": req_id, "result": {}}
     if method == "initialize":
-        return {"jsonrpc": "2.0", "id": req_id, "result": {"protocolVersion": "2024-11-05", "capabilities": {"tools": {}}, "serverInfo": {"name": "nuclei-mcp", "version": "0.2.0"}}}
+        return {"jsonrpc": "2.0", "id": req_id, "result": {"protocolVersion": "2024-11-05", "capabilities": {"tools": {}}, "serverInfo": {"name": "nuclei-mcp", "version": "0.3.0"}}}
     if method == "tools/list":
         return {"jsonrpc": "2.0", "id": req_id, "result": {"tools": TOOLS}}
     if method == "tools/call":
