@@ -11,3 +11,5 @@ pip install nuclei-mcp
 nuclei-mcp           # stdio (default)
 nuclei-mcp --http    # Streamable HTTP on 127.0.0.1:8000/mcp
 ```
+
+<!-- mcp-name: io.github.YashkumarNavadiya/nuclei-mcp -->
