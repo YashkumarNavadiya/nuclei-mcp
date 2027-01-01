@@ -53,6 +53,72 @@ TOOLS: list[dict[str, Any]] = [
                 "target"
             ]
         }
+    },
+    {
+        "name": "nuclei_templates",
+        "description": "List or update Nuclei templates (supports dry_run)",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "action": {
+                    "type": "string",
+                    "enum": [
+                        "list",
+                        "update"
+                    ]
+                },
+                "tags": {
+                    "type": "string"
+                },
+                "dry_run": {
+                    "type": "boolean",
+                    "default": False
+                }
+            },
+            "required": [
+                "action"
+            ]
+        }
+    },
+    {
+        "name": "nuclei_scan_list",
+        "description": "Scan a target list file with Nuclei (supports dry_run)",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "list_path": {
+                    "type": "string"
+                },
+                "severity": {
+                    "type": "string"
+                },
+                "dry_run": {
+                    "type": "boolean",
+                    "default": False
+                }
+            },
+            "required": [
+                "list_path"
+            ]
+        }
+    },
+    {
+        "name": "nuclei_batch",
+        "description": "Run multiple nuclei_scan steps in one MCP call",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "steps": {
+                    "type": "array",
+                    "items": {
+                        "type": "object"
+                    }
+                }
+            },
+            "required": [
+                "steps"
+            ]
+        }
     }
 ]
 
@@ -127,7 +193,7 @@ def handle_rpc_request(req: dict[str, Any]) -> dict[str, Any] | None:
     if method == "ping":
         return {"jsonrpc": "2.0", "id": req_id, "result": {}}
     if method == "initialize":
-        return {"jsonrpc": "2.0", "id": req_id, "result": {"protocolVersion": "2024-11-05", "capabilities": {"tools": {}}, "serverInfo": {"name": "nuclei-mcp", "version": "0.1.1"}}}
+        return {"jsonrpc": "2.0", "id": req_id, "result": {"protocolVersion": "2024-11-05", "capabilities": {"tools": {}}, "serverInfo": {"name": "nuclei-mcp", "version": "0.2.0"}}}
     if method == "tools/list":
         return {"jsonrpc": "2.0", "id": req_id, "result": {"tools": TOOLS}}
     if method == "tools/call":
